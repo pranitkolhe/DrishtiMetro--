@@ -49,6 +49,7 @@ export default function Ask({ lang }: { lang: Language }) {
   return (
     <div className="page">
       <Link to="/" className="back-link">← {t('back', lang)}</Link>
+      <p className="eyebrow">Talk / Ask</p>
       <h1>{t('ask', lang)}</h1>
       <p className="lead">{t('askSub', lang)}</p>
 
@@ -87,7 +88,7 @@ export default function Ask({ lang }: { lang: Language }) {
         </div>
       )}
 
-      <p className="footer-note">Try: “Where is the lift?” · “Which platform goes to Swargate?” · “Where is the exit?”</p>
+      <p className="section-title">Try: “Where is the lift?” · “Which platform goes to Swargate?” · “Where is the exit?”</p>
     </div>
   );
 }

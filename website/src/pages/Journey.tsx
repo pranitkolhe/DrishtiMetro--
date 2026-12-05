@@ -31,6 +31,7 @@ export default function Journey({ lang }: { lang: Language }) {
   return (
     <div className="page">
       <Link to="/" className="back-link">← {t('back', lang)}</Link>
+      <p className="eyebrow">Plan Journey</p>
       <h1>{t('journey', lang)}</h1>
       <p className="lead">{t('journeySub', lang)}</p>
 

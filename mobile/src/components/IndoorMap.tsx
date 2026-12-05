@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Station, StationNode } from '../data/stations';
+import { theme } from '../lib/theme';
 
 const ICON: Record<string, string> = {
   entry_gate: '🚪', exit_gate: '🚪', ticket_counter: '🎫', lift: '🛗', escalator: '↕️', stairs: '🪜', platform: '🚇', toilet: '🚻', help_desk: '❓', concourse: '🏢',
@@ -26,7 +27,7 @@ export default function IndoorMap(props: {
           <Pressable key={node.id} onPress={() => props.onSelectNode(node)} accessibilityRole="button" accessibilityLabel={node.name}
             style={[styles.node, { left: `${node.x}%`, top: `${node.y}%` }, inRoute && styles.inRoute, isHere && styles.here]}>
             <Text style={styles.icon}>{isHere ? '📍' : ICON[node.type] ?? '•'}</Text>
-            <Text style={styles.nodeLabel} numberOfLines={2}>{node.name}</Text>
+            <Text style={[styles.nodeLabel, inRoute && styles.nodeLabelOn]} numberOfLines={2}>{node.name}</Text>
           </Pressable>
         );
       })}
@@ -36,12 +37,13 @@ export default function IndoorMap(props: {
 }
 
 const styles = StyleSheet.create({
-  map: { height: 380, backgroundColor: '#EAF1FF', borderRadius: 20, borderWidth: 3, borderColor: '#0B3D91', position: 'relative', overflow: 'hidden' },
-  floorLabel: { position: 'absolute', top: 10, left: 14, fontSize: 16, fontWeight: '800', color: '#0B3D91' },
-  node: { position: 'absolute', width: 92, marginLeft: -46, alignItems: 'center', backgroundColor: '#fff', borderRadius: 12, borderWidth: 2, borderColor: '#0B3D91', paddingVertical: 6, paddingHorizontal: 4 },
-  inRoute: { backgroundColor: '#2563EB', borderColor: '#1E40AF' },
-  here: { backgroundColor: '#FDE68A', borderColor: '#D97706', borderWidth: 3 },
+  map: { height: 380, backgroundColor: '#EAF1FF', borderRadius: 20, borderWidth: 2, borderColor: theme.colors.navy, position: 'relative', overflow: 'hidden' },
+  floorLabel: { position: 'absolute', top: 10, left: 14, fontSize: 16, fontWeight: '800', color: theme.colors.white, backgroundColor: theme.colors.navy, paddingHorizontal: 12, paddingVertical: 6, borderRadius: theme.radius.pill, overflow: 'hidden' },
+  node: { position: 'absolute', width: 92, marginLeft: -46, alignItems: 'center', backgroundColor: theme.colors.surface, borderRadius: 12, borderWidth: 2, borderColor: theme.colors.navy, paddingVertical: 6, paddingHorizontal: 4 },
+  inRoute: { backgroundColor: theme.colors.blue, borderColor: theme.colors.blueDark },
+  here: { backgroundColor: '#FDE68A', borderColor: theme.colors.amber, borderWidth: 3 },
   icon: { fontSize: 26 },
-  nodeLabel: { fontSize: 13, fontWeight: '700', color: '#111', textAlign: 'center' },
-  empty: { marginTop: 160, textAlign: 'center', fontSize: 18, color: '#555' },
+  nodeLabel: { fontSize: 13, fontWeight: '700', color: theme.colors.text, textAlign: 'center' },
+  nodeLabelOn: { color: theme.colors.white },
+  empty: { marginTop: 160, textAlign: 'center', fontSize: 18, color: theme.colors.muted },
 });

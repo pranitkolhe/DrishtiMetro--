@@ -63,6 +63,13 @@ Lines are ordered station lists in `stations.json` / `journey` data. A journey i
 - Every screen has a large "Speak again" button and a large Back button.
 - No screen requires reading to complete its main task.
 
+## Design system
+
+- **Colours:** navy `#0B1F4B` (primary / headers), blue `#2563EB` (routes, links, primary actions), amber `#F59E0B` (warnings, highlights), green `#16A34A` (success / pass), red `#DC2626` (errors / alerts). High contrast only — black text on white, white text on navy.
+- **Cards:** 20px corner radius, generous padding, one clear action per card.
+- **Touch targets:** minimum 64px tall everywhere (home-screen buttons are larger still — see Accessibility rules above).
+- **Type:** body 20px+, headings 28px+. Every spoken step is one sentence, max ~15 words.
+
 ## What is intentionally not in the prototype
 
 Live train arrivals, BLE beacons, ticketing/payment, all-station indoor maps, offline Gemini. See README.md.

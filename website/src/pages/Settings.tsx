@@ -8,6 +8,7 @@ export default function Settings({ lang, onLang }: { lang: Language; onLang: (la
   return (
     <div className="page">
       <Link to="/" className="back-link">← {t('back', lang)}</Link>
+      <p className="eyebrow">Settings</p>
       <h1>{t('settings', lang)}</h1>
 
       <h2>{t('chooseLanguage', lang)}</h2>
@@ -16,7 +17,7 @@ export default function Settings({ lang, onLang }: { lang: Language; onLang: (la
       <h2>{t('speak', lang)}</h2>
       <p>{speechSupported() ? t('tagline', lang) : t('micNotSupported', lang)}</p>
       <div className="row">
-        <button type="button" className="secondary-btn" onClick={() => speak(t('tagline', lang), lang)}>
+        <button type="button" className="primary-btn" onClick={() => speak(t('tagline', lang), lang)}>
           🔊 {t('speak', lang)}
         </button>
         <button type="button" className="secondary-btn" onClick={stopSpeaking}>

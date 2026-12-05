@@ -1,5 +1,5 @@
+# DrishtiMetro website — local files only. .env.example is committed on purpose.
 node_modules/
 dist/
 .env
-.env.local
-.DS_Store
+.expo/

@@ -5,10 +5,12 @@ import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import BottomTabs from '../src/components/BottomTabs';
 import { scanSignboard, type ScanResult } from '../src/lib/api';
 import { STATIONS } from '../src/data/stations';
 import { t, type Language } from '../src/lib/i18n';
 import { speak } from '../src/lib/speech';
+import { theme } from '../src/lib/theme';
 
 export default function Scan() {
   const router = useRouter();
@@ -49,9 +51,13 @@ export default function Scan() {
 
   return (
     <SafeAreaView style={styles.wrap}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.back}><Text style={styles.backText}>← {t('back', lang)}</Text></Pressable>
-        <Text style={styles.title}>{t('scan', lang)}</Text>
+        <Text style={styles.headerApp}>{t('appName', lang)}</Text>
+        <Text style={styles.headerTitle}>{t('scan', lang)}</Text>
+        <Text style={styles.headerSub}>{t('scanSub', lang)}</Text>
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <Text style={styles.label}>{t('station', lang)}</Text>
         <View style={styles.chips}>{STATIONS.map((s) => (
           <Pressable key={s.id} onPress={() => setStationId(s.id)} style={[styles.chip, stationId === s.id && styles.chipOn]}><Text style={[styles.chipText, stationId === s.id && styles.chipTextOn]}>{s.name}</Text></Pressable>
@@ -64,7 +70,7 @@ export default function Scan() {
           <CameraView ref={cameraRef} style={styles.camera} facing="back" />
         ) : (<Text style={styles.info}>Camera permission is needed to read signboards.</Text>)}
         <Pressable onPress={takePhoto} disabled={busy} style={[styles.big, busy && styles.dim]}><Text style={styles.bigText}>{busy ? t('analysing', lang) : `📷 ${t('takePhoto', lang)}`}</Text></Pressable>
-        <Pressable onPress={pickPhoto} disabled={busy} style={[styles.big, { backgroundColor: '#334155' }]}><Text style={styles.bigText}>🖼️ {t('choosePhoto', lang)}</Text></Pressable>
+        <Pressable onPress={pickPhoto} disabled={busy} style={[styles.secondary, busy && styles.dim]}><Text style={styles.secondaryText}>🖼️ {t('choosePhoto', lang)}</Text></Pressable>
         {error ? <Text style={styles.error}>{error}</Text> : null}
         {result ? (
           <View style={styles.card}>
@@ -78,27 +84,34 @@ export default function Scan() {
             <Pressable onPress={() => speak([result.explanation, ...(result.route?.steps ?? [])].join(' '), lang)} style={styles.speakBtn}><Text style={styles.bigText}>🔊 {t('speakAgain', lang)}</Text></Pressable>
           </View>
         ) : null}
+        <BottomTabs current="scan" lang={lang} />
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: '#fff', paddingHorizontal: 20 },
-  back: { paddingVertical: 12 }, backText: { fontSize: 22, fontWeight: '700', color: '#0B3D91' },
-  title: { fontSize: 32, fontWeight: '900', color: '#0B3D91', marginBottom: 12 },
-  label: { fontSize: 20, fontWeight: '700', marginTop: 12, marginBottom: 8 },
+  wrap: { flex: 1, backgroundColor: theme.colors.bg },
+  header: { backgroundColor: theme.colors.navy, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 20, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
+  back: { paddingVertical: 8 }, backText: { fontSize: 22, fontWeight: '700', color: theme.colors.white },
+  headerApp: { color: '#DBEAFE', fontSize: 18, fontWeight: '800', marginTop: 4 },
+  headerTitle: { color: theme.colors.white, fontSize: theme.font.title, fontWeight: '900', marginTop: 2 },
+  headerSub: { color: '#DBEAFE', fontSize: 20, lineHeight: 26, marginTop: 6 },
+  content: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 8 },
+  label: { fontSize: 20, fontWeight: '700', color: theme.colors.navy, marginTop: 12, marginBottom: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { borderWidth: 2, borderColor: '#0B3D91', borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10 },
-  chipOn: { backgroundColor: '#0B3D91' }, chipText: { fontSize: 18, fontWeight: '700', color: '#0B3D91' }, chipTextOn: { color: '#fff' },
-  camera: { height: 300, borderRadius: 20, marginTop: 16, overflow: 'hidden' },
-  info: { fontSize: 20, marginTop: 16 },
-  big: { backgroundColor: '#0B3D91', borderRadius: 20, paddingVertical: 22, alignItems: 'center', marginTop: 16 },
-  dim: { opacity: 0.6 }, bigText: { color: '#fff', fontSize: 24, fontWeight: '800' },
-  error: { color: '#DC2626', fontSize: 20, marginTop: 16 },
-  card: { backgroundColor: '#EFF6FF', borderRadius: 20, padding: 18, marginTop: 16, marginBottom: 24 },
-  cardTitle: { fontSize: 22, fontWeight: '800', marginBottom: 8 },
-  body: { fontSize: 20, lineHeight: 28, marginBottom: 8 },
-  step: { fontSize: 20, lineHeight: 28, marginBottom: 6 },
-  speakBtn: { backgroundColor: '#065F46', borderRadius: 16, paddingVertical: 16, alignItems: 'center', marginTop: 8 },
+  chip: { backgroundColor: theme.colors.surface, borderWidth: 2, borderColor: theme.colors.navy, borderRadius: theme.radius.pill, paddingHorizontal: 16, paddingVertical: 10, minHeight: 48, justifyContent: 'center' },
+  chipOn: { backgroundColor: theme.colors.navy }, chipText: { fontSize: 18, fontWeight: '700', color: theme.colors.navy }, chipTextOn: { color: theme.colors.white },
+  camera: { height: 300, borderRadius: 20, borderWidth: 2, borderColor: theme.colors.navy, marginTop: 16, overflow: 'hidden' },
+  info: { fontSize: 20, color: theme.colors.muted, marginTop: 16 },
+  big: { backgroundColor: theme.colors.blue, borderRadius: 20, paddingVertical: 20, alignItems: 'center', justifyContent: 'center', marginTop: 16, minHeight: 64 },
+  secondary: { backgroundColor: theme.colors.surface, borderWidth: 2, borderColor: theme.colors.navy, borderRadius: 20, paddingVertical: 20, alignItems: 'center', justifyContent: 'center', marginTop: 16, minHeight: 64 },
+  dim: { opacity: 0.6 }, bigText: { color: theme.colors.white, fontSize: 24, fontWeight: '800' },
+  secondaryText: { color: theme.colors.navy, fontSize: 24, fontWeight: '800' },
+  error: { color: theme.colors.red, backgroundColor: theme.colors.redSoft, fontSize: 20, marginTop: 16, padding: 12, borderRadius: 14 },
+  card: { backgroundColor: theme.colors.surface, borderWidth: 1, borderColor: theme.colors.border, borderRadius: 20, padding: 18, marginTop: 16, marginBottom: 8, shadowColor: '#0B1220', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 8, elevation: 2 },
+  cardTitle: { fontSize: 22, fontWeight: '800', color: theme.colors.navy, marginBottom: 8 },
+  body: { fontSize: 20, lineHeight: 28, color: theme.colors.text, marginBottom: 8 },
+  step: { fontSize: 20, lineHeight: 28, color: theme.colors.text, marginBottom: 6 },
+  speakBtn: { backgroundColor: theme.colors.blue, borderRadius: 16, paddingVertical: 16, alignItems: 'center', justifyContent: 'center', marginTop: 8, minHeight: 64 },
 });

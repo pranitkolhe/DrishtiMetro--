@@ -23,7 +23,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <Link to="/" className="brand" aria-label="DrishtiMetro home">
-          <span className="brand-mark" aria-hidden="true">◉</span>
+          <span className="brand-mark" aria-hidden="true">DM</span>
           <span className="brand-text">
             <strong>{t('appName', lang)}</strong>
             <small>{t('tagline', lang)}</small>
@@ -58,11 +58,11 @@ export default function App() {
 
       {location.pathname !== '/' && (
         <nav className="bottom-nav" aria-label="Main navigation">
-          <Link to="/">⌂ {t('home', lang)}</Link>
-          <Link to="/scan">▣ {t('scan', lang)}</Link>
-          <Link to="/ask">🎙 {t('ask', lang)}</Link>
-          <Link to="/navigate">➤ {t('navigate', lang)}</Link>
-          <Link to="/journey">🚇 {t('journey', lang)}</Link>
+          <Link to="/" className={location.pathname === '/' ? 'active' : ''}>⌂ {t('home', lang)}</Link>
+          <Link to="/scan" className={location.pathname === '/scan' ? 'active' : ''}>▣ {t('scan', lang)}</Link>
+          <Link to="/ask" className={location.pathname === '/ask' ? 'active' : ''}>🎙 {t('ask', lang)}</Link>
+          <Link to="/navigate" className={location.pathname === '/navigate' ? 'active' : ''}>➤ {t('navigate', lang)}</Link>
+          <Link to="/journey" className={location.pathname === '/journey' ? 'active' : ''}>🚇 {t('journey', lang)}</Link>
         </nav>
       )}
     </div>

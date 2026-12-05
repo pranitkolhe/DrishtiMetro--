@@ -69,6 +69,7 @@ export default function Navigate({ lang }: { lang: Language }) {
   return (
     <div className="page">
       <Link to="/" className="back-link">← {t('back', lang)}</Link>
+      <p className="eyebrow">Navigate</p>
       <h1>{t('navigate', lang)}</h1>
       <p className="lead">{t('navigateSub', lang)}</p>
 

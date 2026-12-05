@@ -13,9 +13,12 @@ interface Props {
 export default function BigButton({ to, icon, label, sub, tone = 'blue' }: Props) {
   return (
     <Link to={to} className={`big-button ${tone}`}>
-      <span className="icon" aria-hidden="true">{icon}</span>
-      <span className="label">{label}</span>
-      {sub ? <span className="sub">{sub}</span> : null}
+      <span className="icon-tile" aria-hidden="true">{icon}</span>
+      <span className="body">
+        <span className="label">{label}</span>
+        {sub ? <span className="sub">{sub}</span> : null}
+      </span>
+      <span className="chev" aria-hidden="true">›</span>
     </Link>
   );
 }

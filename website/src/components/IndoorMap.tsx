@@ -76,6 +76,11 @@ export default function IndoorMap({ map, floor, fromNodeId, routePath = [], onSe
           );
         })}
       </svg>
+      <div className="map-legend">
+        <span><span className="legend-dot" style={{ background: '#f59e0b' }} />You are here</span>
+        <span><span className="legend-dot" style={{ background: '#2563eb' }} />Route</span>
+        <span><span className="legend-dot" style={{ background: '#ffffff', border: '1px solid #94a3b8' }} />Place</span>
+      </div>
       <p className="footer-note">
         {map.name} — {floor} floor. Tap a place to use it as a start or destination.
       </p>

@@ -46,6 +46,7 @@ export default function Scan({ lang }: { lang: Language }) {
   return (
     <div className="page">
       <Link to="/" className="back-link">← {t('back', lang)}</Link>
+      <p className="eyebrow">Scan signboard</p>
       <h1>{t('scan', lang)}</h1>
       <p className="lead">{t('scanSub', lang)}</p>
 
@@ -100,7 +101,10 @@ export default function Scan({ lang }: { lang: Language }) {
           {result.route && (
             <div>
               <h2>{result.route.destinationName}</h2>
-              <p>{t('totalSteps', lang)}: {result.route.totalSteps}{result.route.accessible ? ` · ${t('accessibleRoute', lang)}` : ''}</p>
+              <div className="meta">
+                <span className="meta-pill">{t('totalSteps', lang)}: {result.route.totalSteps}</span>
+                {result.route.accessible ? <span className="meta-pill">{t('accessibleRoute', lang)}</span> : null}
+              </div>
               <ol className="steps">
                 {result.route.steps.map((s, i) => (
                   <li key={i}><span className="num">{i + 1}</span><span>{s}</span></li>

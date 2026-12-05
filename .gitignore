@@ -1,9 +1,25 @@
+# DrishtiMetro — root .gitignore
+# package-lock.json and .env.example files are INTENTIONALLY committed:
+# the lockfile pins exact versions, and the examples document every
+# variable without any real secret. Do not add them to this file.
+
+# Dependencies
 node_modules/
+
+# Secrets — never commit real keys or passwords
 .env
 .env.local
+
+# Build output
 dist/
 .expo/
 .expo-shared/
+
+# Logs
 *.log
+
+# macOS
 .DS_Store
+
+# Uploaded files (user photos sent to /api/scan)
 uploads/
