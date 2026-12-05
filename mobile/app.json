@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "DrishtiMetro",
+    "slug": "drishtimetro",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "drishtimetro",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.drishtimetro.app" },
+    "android": {
+      "package": "com.drishtimetro.app",
+      "permissions": ["CAMERA", "RECORD_AUDIO"]
+    },
+    "web": { "bundler": "metro" },
+    "plugins": [
+      "expo-router",
+      ["expo-camera", { "cameraPermission": "DrishtiMetro needs the camera to read signboards aloud for you." }],
+      ["expo-image-picker", { "photosPermission": "DrishtiMetro needs photo access to read a signboard photo aloud for you." }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
